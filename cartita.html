@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Corazón Escrito para Ti</title>
+    <link rel="stylesheet" href="diseños.css">
+</head>
+<body>
+
+    <main class="tarjeta-carta">
+        <h1 class="titulo-carta">Mi Corazón Escrito para Ti, Mi Princesa 💕</h1>
+        <hr class="linea-divisoria">
+        <p class="intro-carta">Aquí está lo que realmente importa. Léela con calma.</p>
+
+        <div class="foto-carta-marco" id="marcoFotoCarta" title="Toca o haz clic para hacer zoom">
+            <img src="fotos/imagenCartita.jpg" alt="Mi princesa" class="foto-carta" id="fotoCarta">
+        </div>
+        <p class="pie-foto-carta">Para que te acuerdes de mí mientras la lees...</p>
+
+        <article class="hoja-carta">
+            <p class="saludo-carta">hola amorcito…</p>
+
+            <p>Primero que nada muchas gracias, GRACIAS por darme los mejores dos años de mi vida, gracias por tantos momentos tan maravillosos que me has dejado pasar a tu lado, fuiste, eres y seras lo mejor que me paso en la vida.</p>
+
+            <p>Tu me has enseñado muchas cosas y te agradezco mucho por eso, me enseñaste a querer bonito y lo que se siente ser amado.</p>
+
+            <p>Aun recuerdo cuando ni siquiera nos hablabamos en la secu o cuando ya nos hablabamos pero nunca me imagine que fueramos a ser novios y miranos ahora ya cumpliendo dos añitos de novios y si te soy sincero pedirte que fueras mi novia fue la mejor decision del mundo.</p>
+
+            <p>Yo te amo mucho mi amor y eso ni las peleas, ni la distancia, ni el tiempo ni nada lo cambiara por que se que los dos estamos hechos para estar juntos, por favor nunca me dejes por que si lo haces me muero :’v</p>
+
+            <p>TE AMO mas de lo que amo dragon ball, TE AMO mas de lo que amo los videojuegos, TE AMO mas de lo que amo el basketball, TE AMO mas de lo que amo one piece, TE AMO mas de lo que amo minecraft, TE AMO mas de lo que amo smash bros, TE AMO mas de lo que amo cualquier cosa en este mundo.</p>
+
+            <p>QUE ASTA DONDE TE QUIERO? Siempre me has preguntado, no te se decir, si parece imposible alcanzar una estrella yo lo haria por ti, por que yo no soy lo que soy sin tu amor, quiero ser tu libro favorito, ser tu luz en el abismo, ser tu sueño mas bonito ya que sin tu amor mi vida simplemente no vale la pena y si yo llego a vivir 100 años, esos 100 años pienso en ti.</p>
+
+            <p>Yo confio en que cuando crezcamos nos casemos y formemos una familia, ese seria mi sueño, y espero de todo corazon que se cumpla.</p>
+
+            <p>MUCHAS GRACIAS POR DARME LOS MEJORES DOS AÑOS DE MI VIDA y muchas gracias por darle esa luz a mi vida que se perdió cuando mi abuelito fallecio, yo se que el desde el cielo me mando un angel para que iluminara mi vida y ese angel eres TU mi amor.</p>
+
+            <p>Yo solo espero que esto no sea pasajero que nuestro amor dure para siempre.</p>
+
+            <p class="cierre-carta">TE AMO MI AMORCITO, MUCHAS GRACIAS Y PERDON POR TAN POCO</p>
+
+            <div class="firma-carta">
+                <span>Con mi vida entera,</span>
+                <strong>Garcia Gonzalez Carlos</strong>
+            </div>
+        </article>
+
+        <section class="seccion-dias">
+            <button type="button" class="btn-hoja-dias" id="btnHojaDias" aria-expanded="false">
+                📜 Ver hoja de los días que llevamos de novios
+            </button>
+
+            <div class="hoja-plegable" id="hojaDias">
+                <div class="hoja-plegable-interior">
+                    <p class="titulo-dias">Estos son los días que llevamos de novios — un "te amo" por cada día:</p>
+                    <p class="contador-dias" id="contadorDias"></p>
+                    <div class="mosaico-te-amo" id="mosaicoTeAmo"></div>
+                </div>
+            </div>
+        </section>
+
+        <a href="menu.html" class="btn-volver">&lt; Volver al Menú</a>
+    </main>
+
+    <script>
+        const marcoFotoCarta = document.getElementById('marcoFotoCarta');
+        const fotoCarta = document.getElementById('fotoCarta');
+
+        marcoFotoCarta.addEventListener('click', () => {
+            fotoCarta.classList.toggle('zoom-activo');
+        });
+
+        const btnHojaDias = document.getElementById('btnHojaDias');
+        const hojaDias = document.getElementById('hojaDias');
+        const contadorDias = document.getElementById('contadorDias');
+        const mosaicoTeAmo = document.getElementById('mosaicoTeAmo');
+
+        function calcularDiasNovios() {
+            const inicio = new Date(2024, 10, 29);
+            const hoy = new Date();
+            const fechaInicioSinHora = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate());
+            const fechaHoySinHora = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+            const msPorDia = 1000 * 60 * 60 * 24;
+            const diferencia = Math.floor((fechaHoySinHora - fechaInicioSinHora) / msPorDia);
+            return Math.max(1, diferencia);
+        }
+
+        function generarTeAmos() {
+            const totalDias = calcularDiasNovios();
+            contadorDias.textContent = `Desde el 29 de noviembre de 2024: ${totalDias} días (${totalDias} "te amo")`;
+
+            const fragmento = document.createDocumentFragment();
+            for (let i = 0; i < totalDias; i++) {
+                const span = document.createElement('span');
+                span.className = 'te-amo-pequeno';
+                span.textContent = 'te amo';
+                fragmento.appendChild(span);
+            }
+            mosaicoTeAmo.appendChild(fragmento);
+        }
+
+        generarTeAmos();
+
+        btnHojaDias.addEventListener('click', () => {
+            const estaAbierta = hojaDias.classList.toggle('abierta');
+            btnHojaDias.setAttribute('aria-expanded', estaAbierta ? 'true' : 'false');
+            btnHojaDias.textContent = estaAbierta
+                ? '📂 Doblar / ocultar hoja de días'
+                : '📜 Un TE AMO por cada día que llevamos de novios';
+        });
+    </script>
+
+</body>
+</html>

@@ -83,7 +83,8 @@ body {
 }
 
 .foto-principal.zoom-activo,
-.foto-menu.zoom-activo {
+.foto-menu.zoom-activo,
+.foto-carta.zoom-activo {
     transform: scale(1.2);
 }
 
@@ -254,6 +255,206 @@ body {
     transform: translateY(-2px);
 }
 
+/* ================= ESTILOS DE CARTITA ================= */
+
+.tarjeta-carta {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 720px;
+    border-radius: 22px;
+    padding: clamp(24px, 5vw, 44px) clamp(18px, 4.5vw, 40px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.titulo-carta {
+    font-size: clamp(1.6rem, 4.8vw, 2.35rem);
+    font-weight: 800;
+    color: #ff5ca8;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.intro-carta {
+    font-size: clamp(0.95rem, 2.7vw, 1.05rem);
+    color: #333333;
+    margin-bottom: 18px;
+}
+
+.foto-carta-marco {
+    width: 100%;
+    max-width: 400px;
+    max-height: 54dvh;
+    border-radius: 14px;
+    border: 2.5px dashed #ff85c0;
+    padding: 6px;
+    background-color: #fff9fc;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 92, 168, 0.16);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.foto-carta {
+    width: 100%;
+    height: 100%;
+    max-height: 52dvh;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pie-foto-carta {
+    font-style: italic;
+    font-size: clamp(0.85rem, 2.4vw, 0.95rem);
+    color: #ff69b4;
+    margin-top: 8px;
+    margin-bottom: 22px;
+}
+
+.hoja-carta {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1.5px solid #ffd6e7;
+    border-radius: 16px;
+    padding: clamp(20px, 4.5vw, 34px) clamp(18px, 4vw, 32px);
+    text-align: left;
+    color: #262626;
+    font-size: clamp(0.98rem, 2.8vw, 1.08rem);
+    line-height: 1.65;
+    box-shadow: 0 6px 18px rgba(255, 105, 180, 0.08);
+    margin-bottom: 24px;
+}
+
+.hoja-carta p {
+    margin-bottom: 15px;
+}
+
+.saludo-carta {
+    font-weight: 700;
+    color: #d63384;
+    font-size: clamp(1.05rem, 3vw, 1.15rem);
+}
+
+.cierre-carta {
+    font-weight: 700;
+    color: #d63384;
+    margin-top: 8px;
+}
+
+.firma-carta {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    color: #ff4fa3;
+    font-style: italic;
+    font-size: clamp(0.92rem, 2.6vw, 1rem);
+    line-height: 1.35;
+}
+
+/* ================= HOJA PLEGABLE DE DÍAS ================= */
+
+.seccion-dias {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.btn-hoja-dias {
+    background: linear-gradient(135deg, #ff74b8, #ff4d9e);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: clamp(12px, 2.8vw, 15px) clamp(18px, 4vw, 26px);
+    font-size: clamp(0.95rem, 2.8vw, 1.08rem);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255, 77, 158, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    max-width: 100%;
+}
+
+.btn-hoja-dias:hover {
+    filter: brightness(1.04);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 77, 158, 0.36);
+}
+
+.btn-hoja-dias:active {
+    transform: translateY(0);
+}
+
+.hoja-plegable {
+    width: 100%;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: 0;
+    transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, margin-top 0.35s ease;
+}
+
+.hoja-plegable.abierta {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 16px;
+}
+
+.hoja-plegable-interior {
+    overflow: hidden;
+    background: linear-gradient(180deg, #fffafd 0%, #fff0f6 100%);
+    border: 2px dashed #ff8ec4;
+    border-radius: 16px;
+    padding: 0 18px;
+    transition: padding 0.4s ease;
+}
+
+.hoja-plegable.abierta .hoja-plegable-interior {
+    padding: clamp(18px, 4vw, 26px) clamp(14px, 3.5vw, 22px);
+}
+
+.titulo-dias {
+    font-size: clamp(0.95rem, 2.7vw, 1.08rem);
+    font-weight: 700;
+    color: #c92a76;
+    margin-bottom: 6px;
+}
+
+.contador-dias {
+    font-size: clamp(0.85rem, 2.4vw, 0.95rem);
+    font-weight: 600;
+    color: #7a3b58;
+    margin-bottom: 16px;
+}
+
+.mosaico-te-amo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 6px 4px;
+}
+
+.te-amo-pequeno {
+    font-size: clamp(0.66rem, 1.7vw, 0.76rem);
+    color: #d63384;
+    background-color: rgba(255, 255, 255, 0.75);
+    border: 1px solid #ffd6e8;
+    border-radius: 999px;
+    padding: 2px 7px;
+    line-height: 1.2;
+    user-select: none;
+}
+
 /* ================= RESPONSIVE CELULAR Y PC ================= */
 
 @media (max-width: 480px) {
@@ -270,15 +471,29 @@ body {
         max-height: 52dvh;
     }
 
-    .tarjeta-menu {
+    .tarjeta-menu,
+    .tarjeta-carta {
         border-radius: 18px;
-        padding: 22px 16px;
+        padding: 22px 15px;
     }
 
     .foto-menu-marco,
     .foto-menu {
         max-width: 250px;
         max-height: 28dvh;
+    }
+
+    .foto-carta-marco {
+        max-width: 100%;
+        max-height: 46dvh;
+    }
+
+    .foto-carta {
+        max-height: 44dvh;
+    }
+
+    .mosaico-te-amo {
+        gap: 6px 8px;
     }
 }
 
