@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú de Sorpresas</title>
+    <link rel="stylesheet" href="diseños.css">
+</head>
+<body>
+
+    <main class="tarjeta-menu">
+        <h1 class="titulo-menu">Menú de Sorpresas</h1>
+        <hr class="linea-divisoria">
+        <p class="bienvenida-menu">¡Bienvenida Bebita Hermosaaa! Aquí tienes tres opciones para seguir explorando.</p>
+
+        <div class="foto-menu-marco" id="marcoFotoMenu" title="Toca o haz clic para hacer zoom">
+            <img src="fotos/imagen_MENU.jpg" alt="Nosotros en el menú" class="foto-menu" id="fotoMenu">
+        </div>
+
+        <nav class="lista-opciones">
+            <a href="cartita.html" class="opcion-btn">
+                <span class="numero-badge">1</span>
+                <span>Cartita</span>
+            </a>
+
+            <a href="Recuerdos.html" class="opcion-btn">
+                <span class="numero-badge">2</span>
+                <span>Recuerdos</span>
+            </a>
+
+            <a href="plato_principal.html" class="opcion-btn opcion-destacada">
+                <span class="numero-badge">3</span>
+                <span>Plato Principal</span>
+            </a>
+        </nav>
+
+        <a href="index.html" class="btn-volver">&lt; Volver a la Presentación</a>
+    </main>
+
+    <script>
+        const marcoFotoMenu = document.getElementById('marcoFotoMenu');
+        const fotoMenu = document.getElementById('fotoMenu');
+
+        marcoFotoMenu.addEventListener('click', () => {
+            fotoMenu.classList.toggle('zoom-activo');
+        });
+    </script>
+
+</body>
+</html>
