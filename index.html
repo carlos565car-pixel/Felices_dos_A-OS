@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices Dos Años, Mi Amor</title>
+    <link rel="stylesheet" href="diseños.css">
+</head>
+<body>
+
+    <main class="contenedor">
+        <h1 class="titulo-animado">¡Felices Dos Años, mi Amor!</h1>
+        <p class="subtitulo-amor">Te amo muchísimo ❤️</p>
+
+        <div class="foto-marco" id="marcoFoto" title="Toca o haz clic para hacer zoom">
+            <img src="fotos/IMAGENindex.jpg" alt="Nosotros dos" class="foto-principal" id="fotoPrincipal">
+        </div>
+
+        <a href="menu.html" class="btn-siguiente">Siguiente</a>
+    </main>
+
+    <script>
+        const marcoFoto = document.getElementById('marcoFoto');
+        const fotoPrincipal = document.getElementById('fotoPrincipal');
+
+        marcoFoto.addEventListener('click', () => {
+            fotoPrincipal.classList.toggle('zoom-activo');
+        });
+    </script>
+
+</body>
+</html>
