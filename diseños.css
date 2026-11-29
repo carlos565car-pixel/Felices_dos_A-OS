@@ -15,7 +15,8 @@ body {
     padding: 18px;
 }
 
-body.pagina-album {
+body.pagina-album,
+body.pagina-propuesta {
     align-items: flex-start;
     padding-top: 64px;
     padding-bottom: 36px;
@@ -91,8 +92,10 @@ body.pagina-album {
 .foto-principal.zoom-activo,
 .foto-menu.zoom-activo,
 .foto-carta.zoom-activo,
-.recuerdo-foto-box img.zoom-activo {
-    transform: scale(1.22);
+.recuerdo-foto-box img.zoom-activo,
+.gif-propuesta.zoom-activo,
+.foto-aceptado.zoom-activo {
+    transform: scale(1.2);
 }
 
 .btn-siguiente {
@@ -594,7 +597,6 @@ body.pagina-album {
     line-height: 1.55;
 }
 
-/* Marco especial para el Recuerdo Favorito */
 .tarjeta-recuerdo.recuerdo-favorito {
     background: linear-gradient(135deg, #fff5fa 0%, #ffe6f2 50%, #fff9eb 100%);
     border: 3px solid #ff4797;
@@ -620,6 +622,214 @@ body.pagina-album {
     padding: 4px 12px;
     border-radius: 999px;
     box-shadow: 0 3px 8px rgba(255, 92, 168, 0.28);
+}
+
+/* ================= ESTILOS DEL PLATO PRINCIPAL ================= */
+
+.tarjeta-propuesta {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 660px;
+    border-radius: 22px;
+    padding: clamp(24px, 5vw, 42px) clamp(18px, 4.5vw, 38px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.paso-oculto {
+    display: none;
+}
+
+.paso-activo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: aparecerSuave 0.35s ease;
+}
+
+@keyframes aparecerSuave {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.titulo-propuesta {
+    font-size: clamp(1.75rem, 5.2vw, 2.5rem);
+    font-weight: 800;
+    color: #ff5ca8;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.mensaje-intro {
+    font-size: clamp(1.02rem, 3vw, 1.2rem);
+    color: #333333;
+    line-height: 1.55;
+    max-width: 500px;
+    margin: 12px 0 24px;
+    font-weight: 500;
+}
+
+.btn-continuar {
+    padding: clamp(13px, 2.8vw, 16px) clamp(34px, 7vw, 46px);
+    background: linear-gradient(135deg, #ff69b4, #ff4797);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-size: clamp(1rem, 3vw, 1.15rem);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(255, 71, 151, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-continuar:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(255, 71, 151, 0.45);
+}
+
+.gif-propuesta-marco,
+.foto-aceptado-marco {
+    width: 100%;
+    max-width: 360px;
+    max-height: 46dvh;
+    border-radius: 18px;
+    border: 3px solid #ff5ca8;
+    box-shadow: 0 10px 25px rgba(255, 92, 168, 0.24);
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #fff9fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0 14px;
+}
+
+.gif-propuesta,
+.foto-aceptado {
+    width: 100%;
+    height: 100%;
+    max-height: 46dvh;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.barra-audio {
+    margin-bottom: 12px;
+}
+
+.btn-audio {
+    background-color: #ffe6f2;
+    color: #c92a76;
+    border: 1.5px solid #ff8ec4;
+    border-radius: 50px;
+    padding: 7px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-audio:hover {
+    background-color: #ffd1e8;
+    transform: translateY(-1px);
+}
+
+.texto-segura {
+    min-height: 32px;
+    font-size: clamp(1.1rem, 3.4vw, 1.35rem);
+    font-weight: 800;
+    color: #d63384;
+    margin-bottom: 12px;
+}
+
+.animar-segura {
+    animation: sacudirSuave 0.35s ease;
+}
+
+@keyframes sacudirSuave {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-6px);
+    }
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+.botones-respuesta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
+
+.btn-si {
+    padding: 13px 34px;
+    background: linear-gradient(135deg, #ff5ca8, #e6398c);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-size: clamp(1.02rem, 3vw, 1.15rem);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(230, 57, 140, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-si:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 9px 20px rgba(230, 57, 140, 0.45);
+}
+
+.btn-no {
+    padding: 13px 30px;
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border: 2px solid #555555;
+    border-radius: 50px;
+    font-size: clamp(1.02rem, 3vw, 1.15rem);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-no:hover {
+    background-color: #1c1c1c;
+    transform: translateY(-2px);
+}
+
+.titulo-aceptado {
+    font-size: clamp(1.65rem, 5vw, 2.35rem);
+    font-weight: 800;
+    color: #ff4797;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.mensaje-aceptado {
+    font-size: clamp(0.98rem, 2.8vw, 1.1rem);
+    color: #2b2b2b;
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 10px 0 22px;
 }
 
 /* ================= RESPONSIVE CELULAR Y PC ================= */
@@ -659,7 +869,8 @@ body.pagina-album {
         padding: 12px;
     }
 
-    body.pagina-album {
+    body.pagina-album,
+    body.pagina-propuesta {
         padding-top: 58px;
         padding-bottom: 28px;
     }
@@ -675,7 +886,8 @@ body.pagina-album {
 
     .tarjeta-menu,
     .tarjeta-carta,
-    .contenedor-album {
+    .contenedor-album,
+    .tarjeta-propuesta {
         border-radius: 18px;
         padding: 22px 14px;
     }
@@ -693,6 +905,17 @@ body.pagina-album {
 
     .foto-carta {
         max-height: 44dvh;
+    }
+
+    .gif-propuesta-marco,
+    .foto-aceptado-marco {
+        max-width: 290px;
+        max-height: 40dvh;
+    }
+
+    .gif-propuesta,
+    .foto-aceptado {
+        max-height: 40dvh;
     }
 
     .mosaico-te-amo {

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Plato Principal</title>
+    <link rel="stylesheet" href="diseños.css">
+</head>
+<body class="pagina-propuesta">
+
+    <a href="menu.html" class="btn-volver-flotante">&lt; Menú</a>
+
+    <main class="tarjeta-propuesta">
+
+        <section id="pasoIntroduccion" class="paso-activo">
+            <h1 class="titulo-propuesta">El Plato Principal 💕</h1>
+            <hr class="linea-divisoria">
+            <p class="mensaje-intro">Ya sé que te lo he pedido dos veces, pero para asegurarme quiero pedírtelo una tercera vez.</p>
+            <button type="button" class="btn-continuar" id="btnMostrarPropuesta">Mostrar ✨</button>
+        </section>
+
+        <section id="pasoPropuesta" class="paso-oculto">
+            <h1 class="titulo-propuesta">¿Quieres ser mi novia?</h1>
+
+            <div class="gif-propuesta-marco" id="marcoGifPropuesta" title="Toca o haz clic para hacer zoom">
+                <img src="fotos/quieres_ser_mi_novia.gif" alt="¿Quieres ser mi novia?" class="gif-propuesta" id="gifPropuesta">
+            </div>
+
+            <div class="barra-audio">
+                <button type="button" class="btn-audio" id="btnToggleAudio">⏸️ Pausar canción</button>
+            </div>
+
+            <p class="texto-segura" id="textoSegura"></p>
+
+            <div class="botones-respuesta">
+                <button type="button" class="btn-si" id="btnSi">Sí 💖</button>
+                <button type="button" class="btn-no" id="btnNo">No</button>
+            </div>
+        </section>
+
+        <section id="pasoAceptado" class="paso-oculto">
+            <h1 class="titulo-aceptado">Muchas gracias, mi amor, te amo.</h1>
+            <hr class="linea-divisoria">
+
+            <div class="foto-aceptado-marco" id="marcoFotoAceptado" title="Toca o haz clic para hacer zoom">
+                <img src="fotos/GRACIAS_POR_ACEPTAR.jpg" alt="Gracias por aceptar" class="foto-aceptado" id="fotoAceptado">
+            </div>
+
+            <p class="mensaje-aceptado">Muchas gracias, amor, te amo. Gracias por darme la oportunidad de pasar dos años contigo, por cada risa, cada abrazo y por hacerme el hombre más feliz del mundo. ¡Vamos por toda una vida juntos!</p>
+
+            <a href="menu.html" class="btn-volver">&lt; Volver al Menú</a>
+        </section>
+
+    </main>
+
+    <audio id="cancionPropuesta" src="audio/audiocancion.mp3.mp3" loop preload="auto"></audio>
+
+    <script>
+        const pasoIntroduccion = document.getElementById('pasoIntroduccion');
+        const pasoPropuesta = document.getElementById('pasoPropuesta');
+        const pasoAceptado = document.getElementById('pasoAceptado');
+
+        const btnMostrarPropuesta = document.getElementById('btnMostrarPropuesta');
+        const btnSi = document.getElementById('btnSi');
+        const btnNo = document.getElementById('btnNo');
+        const textoSegura = document.getElementById('textoSegura');
+
+        const cancion = document.getElementById('cancionPropuesta');
+        const btnToggleAudio = document.getElementById('btnToggleAudio');
+
+        const marcoGifPropuesta = document.getElementById('marcoGifPropuesta');
+        const gifPropuesta = document.getElementById('gifPropuesta');
+        const marcoFotoAceptado = document.getElementById('marcoFotoAceptado');
+        const fotoAceptado = document.getElementById('fotoAceptado');
+
+        let intentosNo = 0;
+
+        function reproducirCancion() {
+            cancion.play().then(() => {
+                btnToggleAudio.textContent = '⏸️ Pausar canción';
+            }).catch(() => {
+                btnToggleAudio.textContent = '▶️ Reproducir canción';
+            });
+        }
+
+        btnMostrarPropuesta.addEventListener('click', () => {
+            pasoIntroduccion.classList.remove('paso-activo');
+            pasoIntroduccion.classList.add('paso-oculto');
+
+            pasoPropuesta.classList.remove('paso-oculto');
+            pasoPropuesta.classList.add('paso-activo');
+
+            reproducirCancion();
+        });
+
+        btnToggleAudio.addEventListener('click', () => {
+            if (cancion.paused) {
+                cancion.play();
+                btnToggleAudio.textContent = '⏸️ Pausar canción';
+            } else {
+                cancion.pause();
+                btnToggleAudio.textContent = '▶️ Reproducir canción';
+            }
+        });
+
+        btnNo.addEventListener('click', () => {
+            intentosNo++;
+            const repeticiones = intentosNo > 4 ? 4 : intentosNo;
+            const emojis = '🤔'.repeat(repeticiones);
+            textoSegura.textContent = `¿Segura? ${emojis}`;
+            textoSegura.classList.remove('animar-segura');
+            void textoSegura.offsetWidth;
+            textoSegura.classList.add('animar-segura');
+        });
+
+        btnSi.addEventListener('click', () => {
+            pasoPropuesta.classList.remove('paso-activo');
+            pasoPropuesta.classList.add('paso-oculto');
+
+            pasoAceptado.classList.remove('paso-oculto');
+            pasoAceptado.classList.add('paso-activo');
+        });
+
+        marcoGifPropuesta.addEventListener('click', () => {
+            gifPropuesta.classList.toggle('zoom-activo');
+        });
+
+        marcoFotoAceptado.addEventListener('click', () => {
+            fotoAceptado.classList.toggle('zoom-activo');
+        });
+    </script>
+
+</body>
+</html>
